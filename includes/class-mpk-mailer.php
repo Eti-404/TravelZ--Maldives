@@ -16,6 +16,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 class MPK_Mailer {
 
 	/**
+	 * Address used to send booking emails, receive new-booking alerts and
+	 * shown to guests as the contact address.
+	 *
+	 * Comes from Settings → "Concierge Support Email"; falls back to the
+	 * WordPress admin email while that is unset or still the placeholder.
+	 *
+	 * @return string
+	 */
+	public static function contact_email() {
+		$settings = get_option( 'mpk_settings', array() );
+		$email    = isset( $settings['support_email'] ) ? sanitize_email( $settings['support_email'] ) : '';
+
+		if ( '' === $email || ! is_email( $email ) || 'concierge@example.com' === strtolower( $email ) ) {
+			$email = (string) get_option( 'admin_email' );
+		}
+
+		return (string) apply_filters( 'mpk_contact_email', $email );
+	}
+
+	/**
 	 * Send both customer confirmation and administrator alert emails.
 	 *
 	 * @param array|object $booking Booking record data.
@@ -70,7 +90,7 @@ class MPK_Mailer {
 
 		$formatted_total = MPK_Data_Manager::format_price( $grand_total );
 		$site_name       = get_bloginfo( 'name' );
-		$admin_email     = get_option( 'admin_email' );
+		$admin_email     = self::contact_email();
 
 		$results = array(
 			'customer' => false,
@@ -656,7 +676,7 @@ class MPK_Mailer {
 		$lead_name      = ! empty( $booking->lead_name ) ? $booking->lead_name : 'Valued Guest';
 		$hotel_name     = ! empty( $booking->hotel_name ) ? $booking->hotel_name : 'Maldives Resort';
 		$site_name      = get_bloginfo( 'name' );
-		$admin_email    = get_option( 'admin_email' );
+		$admin_email    = self::contact_email();
 		$status_clean   = ucfirst( strtolower( trim( $new_status ) ) );
 
 		if ( 'Approved' === $status_clean || 'Confirmed' === $status_clean ) {

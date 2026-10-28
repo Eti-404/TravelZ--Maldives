@@ -606,7 +606,7 @@ class MPK_Settings {
 								<th scope="row"><label for="support_email"><?php esc_html_e( 'Concierge Support Email', 'maldives-packages' ); ?></label></th>
 								<td>
 									<input name="support_email" type="email" id="support_email" value="<?php echo esc_attr( $s['support_email'] ); ?>" class="regular-text" />
-									<p class="description"><?php esc_html_e( 'Official reply-to and concierge contact email.', 'maldives-packages' ); ?></p>
+									<p class="description"><?php esc_html_e( 'Sends all booking emails, receives new booking alerts, and is shown to guests as the contact address. Leave empty to use the WordPress admin email.', 'maldives-packages' ); ?></p>
 								</td>
 							</tr>
 							<tr>
